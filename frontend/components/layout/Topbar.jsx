@@ -1,7 +1,30 @@
+"use client";
+
 import Link from "next/link";
-import { Bell, Menu, Search, Settings } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Bell, LogOut, Menu, Search, Settings } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
+
+function initials(name = "") {
+  return (
+    name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("") || "U"
+  );
+}
 
 export default function Topbar({ onMenuClick }) {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+
+  function handleLogout() {
+    logout();
+    router.replace("/login");
+  }
+
   return (
     <header className="sticky top-0 z-50 flex h-14 items-center gap-3 bg-brand-700 px-4 text-white shadow-md">
       <button
@@ -49,12 +72,22 @@ export default function Topbar({ onMenuClick }) {
         >
           <Settings size={18} />
         </Link>
-        <button
-          type="button"
-          aria-label="Account menu"
+
+        <div
+          title={user ? `${user.full_name} (${user.role.name}) - ${user.company.name}` : ""}
           className="ml-2 grid h-8 w-8 place-items-center rounded-full bg-brand-400 text-xs font-semibold"
         >
-          AK
+          {initials(user?.full_name)}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          aria-label="Sign out"
+          title="Sign out"
+          className="rounded-md p-2 hover:bg-white/10"
+        >
+          <LogOut size={18} />
         </button>
       </div>
     </header>
