@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Dark navy sidebar */
+  --color-sidebar: #0a2540;
+  --color-sidebar-hover: #123659;
+  --color-sidebar-active: #1a4a75;
+  --color-sidebar-text: #b8c7d9;
+
+  /* Top bar and primary teal-blue accent */
+  --color-brand-50: #eaf6fa;
+  --color-brand-100: #d3ecf4;
+  --color-brand-400: #3aa6c4;
+  --color-brand-500: #1389ad;
+  --color-brand-600: #0e6a8c;
+  --color-brand-700: #0b4f6c;
+
+  /* Content surfaces */
+  --color-canvas: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+
+  /* Pipeline stages: New, Contacted, Qualified, Proposal, Negotiation, Won, Lost */
+  --color-stage-new: #3b82f6;
+  --color-stage-contacted: #f59e0b;
+  --color-stage-qualified: #10b981;
+  --color-stage-proposal: #8b5cf6;
+  --color-stage-negotiation: #f97316;
+  --color-stage-won: #059669;
+  --color-stage-lost: #ef4444;
+
+  --radius-panel: 0.5rem;
+  --shadow-panel: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Slim scrollbars for the sidebar and kanban columns */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #334e6b;
+  border-radius: 9999px;
 }
