@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "core",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -144,6 +145,8 @@ CORS_ALLOWED_ORIGINS = os.getenv(
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["accounts.authentication.JWTAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
 
 # MongoDB (MongoEngine)
@@ -151,3 +154,9 @@ mongoengine.connect(
     db=os.getenv("MONGODB_NAME", "ai_crm"),
     host=os.getenv("MONGODB_URI", "mongodb://localhost:27017"),
 )
+
+# JWT authentication
+JWT_SECRET = os.getenv("JWT_SECRET", "")
+JWT_EXPIRES_HOURS = int(os.getenv("JWT_EXPIRES_HOURS", "12"))
+if not JWT_SECRET:
+    raise RuntimeError("JWT_SECRET is missing. Add it to backend/.env")
