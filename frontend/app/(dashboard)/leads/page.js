@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Plus, Search, Trash2 } from "lucide-react";
+import { Plus, Search, Trash2, UserCheck } from "lucide-react";
+import CsvButtons from "@/components/ui/CsvButtons";
 import { apiFetch } from "@/lib/api";
 import {
   PRIORITIES,
@@ -64,6 +65,16 @@ export default function LeadsPage() {
     };
   }
 
+    async function handleConvert(lead) {
+    if (!window.confirm(`Convert "${lead.name}" to a customer?`)) return;
+    try {
+      await apiFetch(`/leads/${lead.id}/convert/`, { method: "POST" });
+      load();
+    } catch (err) {
+      setError(err.message || "Could not convert the lead.");
+    }
+  }
+
   async function handleDelete(lead) {
     if (!window.confirm(`Delete lead "${lead.name}"?`)) return;
     try {
@@ -79,7 +90,8 @@ export default function LeadsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-slate-900">Leads</h1>
-          <p className="text-sm text-slate-500">{data.total} total leads</p>
+                    <p className="text-sm text-slate-500">{data.total} total leads</p>
+          <CsvButtons basePath="/leads" filename="leads.csv" onImported={load} />
         </div>
         <button
           type="button"
@@ -187,7 +199,18 @@ export default function LeadsPage() {
                       <Badge className={pr.classes}>{pr.label}</Badge>
                     </td>
                     <td className="px-4 py-3 text-slate-600">{formatMoney(lead.estimated_value)}</td>
-                    <td className="px-4 py-3 text-right">
+                                        <td className="whitespace-nowrap px-4 py-3 text-right">
+                      {lead.stage !== "converted" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleConvert(lead)}
+                          title="Convert to customer"
+                          className="rounded p-1.5 text-slate-400 hover:bg-emerald-50 hover:text-emerald-600"
+                          aria-label={`Convert ${lead.name}`}
+                        >
+                          <UserCheck size={16} />
+                        </button>
+                      ) : null}
                       <button
                         type="button"
                         onClick={() => handleDelete(lead)}
