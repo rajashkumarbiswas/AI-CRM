@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "core",
     "accounts",
+    "crm",
 ]
 
 MIDDLEWARE = [
