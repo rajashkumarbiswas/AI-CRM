@@ -49,3 +49,6 @@ export async function api(path, { method = "GET", body, auth = true } = {}) {
   }
   return data;
 }
+
+// Alias so newer screens can import { apiFetch }.
+export const apiFetch = api;
