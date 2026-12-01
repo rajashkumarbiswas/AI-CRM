@@ -1,0 +1,31 @@
+import {
+  LayoutDashboard,
+  Users,
+  UserPlus,
+  Kanban,
+  Handshake,
+  CheckSquare,
+  Activity,
+  MessagesSquare,
+  CalendarDays,
+  Sparkles,
+  BarChart3,
+  Bell,
+  Settings,
+} from "lucide-react";
+
+export const NAV_ITEMS = [
+  { slug: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { slug: "customers", label: "Customers", icon: Users },
+  { slug: "leads", label: "Leads", icon: UserPlus },
+  { slug: "pipeline", label: "Sales Pipeline", icon: Kanban },
+  { slug: "deals", label: "Deals", icon: Handshake },
+  { slug: "tasks", label: "Tasks", icon: CheckSquare },
+  { slug: "activities", label: "Activities", icon: Activity },
+  { slug: "communications", label: "Communications", icon: MessagesSquare },
+  { slug: "calendar", label: "Calendar", icon: CalendarDays },
+  { slug: "ai-assistant", label: "AI Assistant", icon: Sparkles },
+  { slug: "analytics", label: "Analytics", icon: BarChart3 },
+  { slug: "notifications", label: "Notifications", icon: Bell },
+  { slug: "settings", label: "Settings", icon: Settings },
+].map((item) => ({ ...item, href: `/${item.slug}` }));
