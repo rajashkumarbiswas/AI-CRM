@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import csv_views, views
+from . import csv_views, deal_views, views
 
 urlpatterns = [
     path("customers/export/", csv_views.CustomerExport.as_view()),
@@ -12,4 +12,8 @@ urlpatterns = [
     path("leads/", views.LeadListCreate.as_view()),
     path("leads/<str:pk>/", views.LeadDetail.as_view()),
     path("leads/<str:pk>/convert/", views.LeadConvert.as_view()),
+    path("pipelines/", deal_views.PipelineListCreate.as_view()),
+    path("deals/", deal_views.DealListCreate.as_view()),
+    path("deals/<str:pk>/", deal_views.DealDetail.as_view()),
+    path("deals/<str:pk>/move/", deal_views.DealMove.as_view()),
 ]
