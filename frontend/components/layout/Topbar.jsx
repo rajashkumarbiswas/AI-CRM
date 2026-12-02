@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bell, LogOut, Menu, Search, Settings } from "lucide-react";
+import { LogOut, Menu, Search, Settings } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import NotificationBell from "@/components/notifications/NotificationBell";
 
 function initials(name = "") {
   return (
@@ -57,14 +58,8 @@ export default function Topbar({ onMenuClick }) {
       </div>
 
       <div className="ml-auto flex items-center gap-1">
-        <Link
-          href="/notifications"
-          aria-label="Notifications"
-          className="relative rounded-md p-2 hover:bg-white/10"
-        >
-          <Bell size={18} />
-          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-stage-lost" />
-        </Link>
+        <NotificationBell />
+
         <Link
           href="/settings"
           aria-label="Settings"
