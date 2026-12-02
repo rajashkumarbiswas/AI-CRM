@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { CUSTOMER_STATUSES, customerStatus } from "@/lib/customers";
@@ -124,7 +125,11 @@ export default function CustomersPage() {
                 const st = customerStatus(c.status);
                 return (
                   <tr key={c.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-medium text-slate-900">{c.name}</td>
+                                        <td className="px-4 py-3 font-medium text-slate-900">
+                      <Link href={`/customers/${c.id}`} className="hover:text-brand-500 hover:underline">
+                        {c.name}
+                      </Link>
+                    </td>
                     <td className="px-4 py-3 text-slate-600">{c.industry || "-"}</td>
                     <td className="px-4 py-3 text-slate-600">{c.email || "-"}</td>
                     <td className="px-4 py-3 text-slate-600">{c.contacts.length}</td>
