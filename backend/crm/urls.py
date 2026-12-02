@@ -1,8 +1,9 @@
 from django.urls import path
 
-from . import csv_views, deal_views, views
+from . import csv_views, dashboard_views, deal_views, views
 
 urlpatterns = [
+    path("dashboard/", dashboard_views.DashboardView.as_view()),
     path("customers/export/", csv_views.CustomerExport.as_view()),
     path("customers/import/", csv_views.CustomerImport.as_view()),
     path("customers/", views.CustomerListCreate.as_view()),
