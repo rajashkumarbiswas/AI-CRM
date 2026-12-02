@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import comm_views, csv_views, dashboard_views, deal_views, views
+from . import comm_views, csv_views, dashboard_views, deal_views, task_views, views
 
 urlpatterns = [
     path("dashboard/", dashboard_views.DashboardView.as_view()),
@@ -20,4 +20,9 @@ urlpatterns = [
     path("deals/<str:pk>/move/", deal_views.DealMove.as_view()),
     path("communications/", comm_views.CommunicationListCreate.as_view()),
     path("communications/<str:pk>/", comm_views.CommunicationDetail.as_view()),
+    path("tasks/", task_views.TaskListCreate.as_view()),
+    path("tasks/<str:pk>/complete/", task_views.TaskComplete.as_view()),
+    path("tasks/<str:pk>/", task_views.TaskDetail.as_view()),
+    path("team/", task_views.TeamList.as_view()),
+    path("activities/", task_views.ActivityFeed.as_view()),
 ]
