@@ -1,6 +1,15 @@
 from django.urls import path
 
-from . import ai_views, comm_views, csv_views, dashboard_views, deal_views, task_views, views
+from . import (
+    ai_views,
+    comm_views,
+    csv_views,
+    dashboard_views,
+    deal_views,
+    system_views,
+    task_views,
+    views,
+)
 
 urlpatterns = [
     path("dashboard/", dashboard_views.DashboardView.as_view()),
@@ -32,4 +41,12 @@ urlpatterns = [
     path("ai/assistant/", ai_views.Assistant.as_view()),
     path("ai/customers/<str:pk>/analysis/", ai_views.CustomerAnalysis.as_view()),
     path("ai/draft/", ai_views.DraftEmail.as_view()),
+    path("notifications/", system_views.NotificationList.as_view()),
+    path("notifications/stream/", system_views.NotificationStream.as_view()),
+    path("notifications/mark-read/", system_views.NotificationMarkRead.as_view()),
+    path("audit-logs/", system_views.AuditLogList.as_view()),
+    path("automation/rules/", system_views.RuleListCreate.as_view()),
+    path("automation/rules/<str:pk>/", system_views.RuleDetail.as_view()),
+    path("automation/runs/", system_views.RunList.as_view()),
+    path("automation/run/", system_views.RunNow.as_view()),
 ]
