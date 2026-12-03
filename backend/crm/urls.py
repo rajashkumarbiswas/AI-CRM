@@ -6,8 +6,10 @@ from . import (
     csv_views,
     dashboard_views,
     deal_views,
+    report_views,
     system_views,
     task_views,
+    team_views,
     views,
 )
 
@@ -49,4 +51,10 @@ urlpatterns = [
     path("automation/rules/<str:pk>/", system_views.RuleDetail.as_view()),
     path("automation/runs/", system_views.RunList.as_view()),
     path("automation/run/", system_views.RunNow.as_view()),
+    path("users/", team_views.UserListCreate.as_view()),
+    path("users/<str:pk>/", team_views.UserDetail.as_view()),
+    path("roles/", team_views.RoleListCreate.as_view()),
+    path("roles/<str:pk>/", team_views.RoleDetail.as_view()),
+    path("reports/", report_views.ReportList.as_view()),
+    path("reports/<str:name>/", report_views.ReportRun.as_view()),
 ]
