@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { ScrollText, ShieldCheck, Zap } from "lucide-react";
+import { BarChart3, ScrollText, ShieldCheck, Users, Zap } from "lucide-react";
 
 const CARDS = [
+  { href: "/settings/team", icon: Users, title: "Team members", text: "Add people, change roles, deactivate accounts." },
+  { href: "/settings/roles", icon: ShieldCheck, title: "Roles & permissions", text: "Control what each role can view, edit, export and manage." },
   { href: "/settings/automation", icon: Zap, title: "Automation rules", text: "Trigger-based and scheduled workflows." },
   { href: "/settings/audit-log", icon: ScrollText, title: "Audit log", text: "Who did what, and when." },
+  { href: "/analytics", icon: BarChart3, title: "Reports & export", text: "CSV, Excel and PDF reports." },
 ];
 
 export default function SettingsPage() {
@@ -23,13 +26,6 @@ export default function SettingsPage() {
             </span>
           </Link>
         ))}
-        <div className="flex items-start gap-3 rounded-panel bg-white p-4 opacity-60 shadow-panel">
-          <span className="rounded-lg bg-slate-100 p-2 text-slate-500"><ShieldCheck size={18} /></span>
-          <span>
-            <span className="block text-sm font-semibold text-slate-900">Team, roles & permissions</span>
-            <span className="block text-xs text-slate-500">Coming in the next step.</span>
-          </span>
-        </div>
       </div>
     </div>
   );
